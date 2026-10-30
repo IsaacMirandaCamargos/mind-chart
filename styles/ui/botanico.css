@@ -1,0 +1,19 @@
+/* Botânico — claro e terroso, cantos generosos. */
+[data-ui="botanico"] {
+  --bg: #eef1e8;
+  --panel: #fbfcf7;
+  --panel-2: #f4f7ee;
+  --ink: #1e2a1c;
+  --ink-soft: #55624d;
+  --ink-faint: #8c9884;
+  --line: #dfe6d5;
+  --line-strong: #c3cfb5;
+  --accent: #4f7a3c;
+  --accent-soft: #e6efdc;
+  --shadow: 0 1px 2px rgba(40,60,30,.05), 0 10px 26px rgba(40,60,30,.09);
+  --radius: 16px;
+  --syn-id: #3f7a34;
+  --syn-ref: #a86a1c;
+  --syn-mod: #2f7d86;
+  --usw1: #fbfcf7; --usw2: #4f7a3c; --usw3: #c3cfb5;
+}

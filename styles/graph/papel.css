@@ -1,0 +1,18 @@
+/* Papel — nós claros de traço médio: o que melhor imprime. */
+[data-graph="papel"] {
+  --stage-bg: #fbfbfd;
+  --stage-ink: #9aa2b4;
+  --grid: rgba(27,31,42,.055);
+  --grid-size: 22px;
+
+  --hues: 222 268 330 12 32 158 190 96;
+  --node-fill:   92% 97%;
+  --node-stroke: 68% 62%;
+  --node-text:   52% 26%;
+  --node-soft:   22% 48%;
+  --node-edge:   55% 72%;
+  --graph-accent: #4f6bff;
+  --export-bg: #ffffff;
+
+  --gsw1: #ffffff; --gsw2: #4f6bff; --gsw3: #e3e6ee;
+}

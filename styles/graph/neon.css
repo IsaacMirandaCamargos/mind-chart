@@ -1,0 +1,35 @@
+/* Neon — o traço brilha e o preenchimento quase some. Para telão. */
+[data-graph="neon"] {
+  --stage-bg: #0a0717;
+  --stage-ink: #6b5f96;
+  --grid: rgba(176,107,255,.07);
+  --grid-size: 26px;
+
+  --hues: 276 322 192 158 32 244 352 104;
+  --node-chroma: 1.12;
+  --node-gray: .16;
+  --node-fill:   58% 12%;
+  --node-stroke: 95% 66%;
+  --node-text:   92% 91%;
+  --node-soft:   52% 70%;
+  --node-edge:   82% 54%;
+  --node-radius: 14;
+  --node-stroke-width: 1.6;
+  --node-accent-width: 2.4;
+  --edge-width: 1.6;
+  --graph-font: "Space Grotesk", Inter, system-ui, sans-serif;
+  --graph-accent: #b06bff;
+  --export-bg: #0a0717;
+
+  --gsw1: #0a0717; --gsw2: #b06bff; --gsw3: #37e6d0;
+}
+
+:root[data-graph="neon"] .stage {
+  background-image:
+    radial-gradient(var(--grid) 1px, transparent 1px),
+    radial-gradient(70% 55% at 18% 12%, rgba(176,107,255,.16), transparent 70%),
+    radial-gradient(60% 50% at 85% 88%, rgba(55,230,208,.12), transparent 70%);
+  background-size: var(--grid-size) var(--grid-size), auto, auto;
+}
+:root[data-graph="neon"] .node .box { filter: drop-shadow(0 0 5px rgba(176,107,255,.30)); }
+:root[data-graph="neon"] .node:hover .box { filter: brightness(1.1) drop-shadow(0 0 9px rgba(176,107,255,.5)); }

@@ -1,0 +1,19 @@
+/* Papel — claro e sóbrio. */
+[data-ui="papel"] {
+  --bg: #f6f7f9;
+  --panel: #ffffff;
+  --panel-2: #fbfbfd;
+  --ink: #1b1f2a;
+  --ink-soft: #5c6478;
+  --ink-faint: #9aa2b4;
+  --line: #e3e6ee;
+  --line-strong: #ccd2e0;
+  --accent: #4f6bff;
+  --accent-soft: #eef1ff;
+  --shadow: 0 1px 2px rgba(20,25,45,.05), 0 8px 24px rgba(20,25,45,.06);
+  --radius: 12px;
+  --syn-id: #16a34a;
+  --syn-ref: #d97706;
+  --syn-mod: #0ea5e9;
+  --usw1: #ffffff; --usw2: #4f6bff; --usw3: #ccd2e0;
+}

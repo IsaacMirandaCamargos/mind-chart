@@ -1,0 +1,19 @@
+/* Sumi-ê — washi, tinta e o vermelho do carimbo. */
+[data-ui="sumie"] {
+  --bg: #e7e2d4;
+  --panel: #f6f3ea;
+  --panel-2: #efebdf;
+  --ink: #23211d;
+  --ink-soft: #57534a;
+  --ink-faint: #8a8478;
+  --line: #ded8c8;
+  --line-strong: #c0b8a4;
+  --accent: #b5342a;
+  --accent-soft: #f2e3df;
+  --shadow: 0 1px 2px rgba(45,38,25,.07), 0 12px 30px rgba(45,38,25,.10);
+  --radius: 10px;
+  --syn-id: #4a6b46;
+  --syn-ref: #b5342a;
+  --syn-mod: #3d5f70;
+  --usw1: #f6f3ea; --usw2: #26241f; --usw3: #b5342a;
+}

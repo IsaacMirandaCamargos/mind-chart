@@ -1,0 +1,19 @@
+/* Neon — quase preto arroxeado, para trabalhar no escuro. */
+[data-ui="neon"] {
+  --bg: #07050e;
+  --panel: #100b1e;
+  --panel-2: #0a0717;
+  --ink: #ece7ff;
+  --ink-soft: #a79cd2;
+  --ink-faint: #6b5f96;
+  --line: #221a3d;
+  --line-strong: #392c62;
+  --accent: #b06bff;
+  --accent-soft: #1e1338;
+  --shadow: 0 1px 2px rgba(0,0,0,.5), 0 14px 40px rgba(120,40,220,.22);
+  --radius: 14px;
+  --syn-id: #4bf0b8;
+  --syn-ref: #ffb951;
+  --syn-mod: #6ee7ff;
+  --usw1: #100b1e; --usw2: #b06bff; --usw3: #37e6d0;
+}

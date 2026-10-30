@@ -1,0 +1,20 @@
+/* Mangá — a página segue o desenho: papel de revista, tinta preta e um único
+   vermelho, o mesmo da capa. */
+[data-ui="manga"] {
+  --bg: #e8e5dc;
+  --panel: #faf8f3;
+  --panel-2: #f2efe6;
+  --ink: #17161a;
+  --ink-soft: #4e4a44;
+  --ink-faint: #8b857a;
+  --line: #ded9cc;
+  --line-strong: #b8b3a7;
+  --accent: #c2261d;
+  --accent-soft: #f7e3e0;
+  --shadow: 0 2px 0 rgba(23,22,26,.16), 0 12px 30px rgba(23,22,26,.14);
+  --radius: 6px;
+  --syn-id: #1f6f4a;
+  --syn-ref: #c2261d;
+  --syn-mod: #2f5b8a;
+  --usw1: #faf8f3; --usw2: #17161a; --usw3: #c2261d;
+}

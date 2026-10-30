@@ -1,0 +1,18 @@
+/* Grafite — nós escuros de traço claro, matizes bem espaçados. */
+[data-graph="grafite"] {
+  --stage-bg: #12141d;
+  --stage-ink: #626b85;
+  --grid: rgba(255,255,255,.05);
+  --grid-size: 22px;
+
+  --hues: 222 268 330 12 32 158 190 96;
+  --node-fill:   38% 17%;
+  --node-stroke: 62% 58%;
+  --node-text:   75% 90%;
+  --node-soft:   30% 68%;
+  --node-edge:   45% 42%;
+  --graph-accent: #7d92ff;
+  --export-bg: #12141d;
+
+  --gsw1: #12141d; --gsw2: #7d92ff; --gsw3: #242938;
+}

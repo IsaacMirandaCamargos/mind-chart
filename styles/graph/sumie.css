@@ -1,0 +1,105 @@
+/* Sumi-ê — a outra metade da ideia de tinta. O Mangá desenha com linha e
+   retícula; aqui não há retícula nenhuma e quase não há cor: o que carrega o
+   desenho é o gesto do pincel. A aresta é a protagonista — grossa na saída,
+   fina onde o pincel levanta — e o nó é só o lugar onde o traço descansa. */
+[data-graph="sumie"] {
+  --stage-bg: #f4f1e8;
+  --stage-ink: #8a8478;
+  --grid: rgba(35,33,29,.03);
+  --grid-size: 40px;
+
+  /* um sussurro de matiz por ramo: terra, índigo, musgo, ameixa. Perto do
+     cinza o bastante para o desenho continuar sendo tinta, longe o bastante
+     para dois ramos vizinhos não se confundirem. */
+  --hues: 30 212 150 348 268 96;
+  --node-chroma: .16;
+  --node-gray: .04;
+  --node-fill:   30% 97%;
+  --node-stroke: 26% 22%;
+  --node-text:   30% 19%;
+  --node-soft:   18% 47%;
+  --node-edge:   24% 26%;
+
+  --node-radius: 12;            /* sem efeito aqui: não há canto, só mancha */
+  --node-stroke-width: 1.6;
+  --node-accent-width: 2.4;
+  --edge-width: 2.8;
+
+  /* mincho no corpo, pincel na raiz — a mesma divisão de trabalho do Mangá,
+     com o repertório do outro lado do mundo. A Yuji Syuku seria a escolha
+     óbvia, mas no alfabeto latino ela é só mais um mincho: o gesto de pincel
+     só aparece com uma script escrita de fato com pincel. */
+  --graph-font: "Zen Old Mincho", "Iowan Old Style", Georgia, serif;
+  --graph-font-root: "Nanum Brush Script", "Zen Old Mincho", Georgia, serif;
+  --graph-size: 14.5;
+  --graph-size-root: 21;        /* a script pede corpo maior para pesar como raiz */
+  --graph-weight: 400;
+  --graph-weight-root: 400;
+  --graph-accent: #b5342a;      /* o vermelho do carimbo, e só ele */
+  --export-bg: #f4f1e8;
+
+  /* --- traço à mão --- */
+  --stroke-rough: 2;            /* mais solto que o Mangá: aqui é gesto, não contorno */
+  --stroke-rough-step: 13;      /* com passo largo demais o tremor some nos lados curtos */
+  --node-shape-set: sumie;      /* o nó deixa de ser caixa e vira mancha de tinta */
+  --node-wash: 1;               /* e o nível se lê na diluição, não no matiz */
+  --edge-taper: 2.4;            /* pincelada cheia, que afina até levantar */
+  --edge-dry: 1;                /* kasure: o pincel seco deixa o papel passar */
+  --node-enso: 1;               /* a decisão ganha o círculo de pincel em volta */
+  --node-seal: 1;               /* e o destaque, o carimbo — o único vermelho do desenho */
+  --text-halo: 0;
+  /* sem retícula, sem balão de impacto e sem linhas de impacto: nada disso é
+     desta gramática */
+
+  --gsw1: #f4f1e8; --gsw2: #26241f; --gsw3: #c0b8a4;
+}
+
+/* washi: fibra visível em duas direções e a tinta que sobrou de outro desenho,
+   escorrida nos cantos */
+:root[data-graph="sumie"] .stage {
+  background-image:
+    repeating-linear-gradient(72deg, rgba(35,33,29,.010) 0 1px, transparent 1px 7px),
+    repeating-linear-gradient(-11deg, rgba(35,33,29,.008) 0 1px, transparent 1px 9px),
+    radial-gradient(58% 44% at 12% 8%,  rgba(35,33,29,.055), transparent 70%),
+    radial-gradient(52% 40% at 88% 92%, rgba(35,33,29,.045), transparent 72%),
+    radial-gradient(130% 100% at 50% 40%, transparent 62%, rgba(35,33,29,.06) 100%);
+  background-size: auto, auto, auto, auto, auto;
+}
+
+/* a mancha não tem contorno para engrossar: quem responde ao ponteiro é a
+   aguada de seleção, que acende de leve */
+[data-graph="sumie"] .node .box { transition: none; }
+[data-graph="sumie"] .node:hover .box,
+[data-graph="sumie"] .node.dragging .box { filter: none; }
+[data-graph="sumie"] .node:hover .ring { opacity: .1; }
+[data-graph="sumie"] .node .enso,
+[data-graph="sumie"] .node .seal { pointer-events: none; }
+
+/* a seleção é uma aguada, não um contorno: mancha larga e diluída em volta */
+[data-graph="sumie"] .node .ring { stroke-width: 11; }
+[data-graph="sumie"] .node.sel .ring { opacity: .18; }
+
+/* pouso do nó arrastado: a tinta se espalha e seca */
+[data-graph="sumie"] .node.landed .ring { animation: sumie-bleed .7s ease-out; }
+@keyframes sumie-bleed {
+  from { opacity: .34; stroke-width: 4; }
+  to   { opacity: 0;   stroke-width: 26; }
+}
+
+/* a tinta corre da raiz para as folhas quando a estrutura muda — acontece e
+   acaba, nunca em laço e nunca durante a digitação */
+:root[data-graph="sumie"] #svg.drawing .edge {
+  animation: sumie-ink .5s ease-out backwards;
+}
+:root[data-graph="sumie"] #svg.drawing .edge.draw {
+  stroke-dasharray: 1;
+  animation: sumie-ink .5s ease-out backwards, sumie-draw .58s ease-out backwards;
+}
+@keyframes sumie-ink  { from { opacity: 0; } to { opacity: 1; } }
+@keyframes sumie-draw { from { stroke-dashoffset: 1; } to { stroke-dashoffset: 0; } }
+
+@media (prefers-reduced-motion: reduce) {
+  :root[data-graph="sumie"] #svg.drawing .edge,
+  :root[data-graph="sumie"] #svg.drawing .edge.draw { animation: none; stroke-dasharray: none; }
+  [data-graph="sumie"] .node.landed .ring { animation: none; }
+}

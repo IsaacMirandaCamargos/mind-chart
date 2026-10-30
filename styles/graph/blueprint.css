@@ -1,0 +1,40 @@
+/* Blueprint — desenho técnico: faixa estreita de matizes em torno do ciano,
+   canto vivo e o único traçado em cotovelo. */
+[data-graph="blueprint"] {
+  --stage-bg: #07192a;
+  --stage-ink: #5a83a5;
+  --grid: rgba(73,208,255,.09);
+  --grid-size: 24px;
+
+  --hues: 196 210 176 226 188 240 164 206;
+  --node-chroma: .62;
+  --node-gray: .12;
+  --node-fill:   60% 11%;
+  --node-stroke: 88% 60%;
+  --node-text:   65% 88%;
+  --node-soft:   40% 62%;
+  --node-edge:   75% 46%;
+  --node-radius: 0;
+  --node-stroke-width: 1.2;
+  --node-accent-width: 2;
+  --edge-width: 1.2;
+  --edge-style: cotovelo;
+  --graph-font: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+  --graph-size: 12.5;
+  --graph-weight: 400;
+  --graph-weight-root: 500;
+  --graph-accent: #49d0ff;
+  --export-bg: #07192a;
+
+  --gsw1: #07192a; --gsw2: #49d0ff; --gsw3: #123a58;
+}
+
+/* papel milimetrado: uma grade fina e outra de 5 em 5 */
+:root[data-graph="blueprint"] .stage {
+  background-image:
+    linear-gradient(var(--grid) 1px, transparent 1px),
+    linear-gradient(90deg, var(--grid) 1px, transparent 1px),
+    linear-gradient(rgba(73,208,255,.04) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(73,208,255,.04) 1px, transparent 1px);
+  background-size: 120px 120px, 120px 120px, 24px 24px, 24px 24px;
+}

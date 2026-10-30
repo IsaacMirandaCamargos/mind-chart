@@ -1,0 +1,204 @@
+<!doctype html>
+<html lang="pt-BR" data-ui="grafite" data-graph="grafite">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Fluxo — grafos por indentação</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M6 17h12M12 7 6 17M12 7l6 10' stroke='%234f6bff' stroke-width='1.8' fill='none'/%3E%3Ccircle cx='12' cy='4' r='2.6' fill='%234f6bff'/%3E%3Ccircle cx='6' cy='19' r='2.6' fill='%234f6bff'/%3E%3Ccircle cx='18' cy='19' r='2.6' fill='%234f6bff'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&family=Fraunces:wght@500;600&family=Space+Grotesk:wght@500;600&family=Patrick+Hand&family=Bangers&family=Zen+Old+Mincho&family=Nanum+Brush+Script&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles/base.css">
+<link rel="stylesheet" href="styles/hub.css">
+<link rel="stylesheet" href="styles/notes.css">
+<!-- estilos da página -->
+<link rel="stylesheet" href="styles/ui/grafite.css">
+<link rel="stylesheet" href="styles/ui/papel.css">
+<link rel="stylesheet" href="styles/ui/blueprint.css">
+<link rel="stylesheet" href="styles/ui/nanquim.css">
+<link rel="stylesheet" href="styles/ui/neon.css">
+<link rel="stylesheet" href="styles/ui/botanico.css">
+<link rel="stylesheet" href="styles/ui/manga.css">
+<link rel="stylesheet" href="styles/ui/sumie.css">
+<!-- estilos do grafo -->
+<link rel="stylesheet" href="styles/graph/grafite.css">
+<link rel="stylesheet" href="styles/graph/papel.css">
+<link rel="stylesheet" href="styles/graph/blueprint.css">
+<link rel="stylesheet" href="styles/graph/nanquim.css">
+<link rel="stylesheet" href="styles/graph/neon.css">
+<link rel="stylesheet" href="styles/graph/botanico.css">
+<link rel="stylesheet" href="styles/graph/manga.css">
+<link rel="stylesheet" href="styles/graph/sumie.css">
+</head>
+<body>
+
+<header class="topbar">
+  <button class="brand" id="brandHome" title="Voltar para todos os fluxos">
+    <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true">
+      <path d="M12 3v4M6 21v-4m12 4v-4M6 17h12M12 7 6 17M12 7l6 10" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+      <circle cx="12" cy="4" r="2.4" fill="currentColor"/><circle cx="6" cy="19" r="2.4" fill="currentColor"/><circle cx="18" cy="19" r="2.4" fill="currentColor"/>
+    </svg>
+    <span>Fluxo</span>
+  </button>
+
+  <div class="tools">
+    <button id="hubBtn" class="btn proj" title="Voltar para todos os fluxos">
+      <svg viewBox="0 0 24 24" width="13" height="13" aria-hidden="true"><rect x="3" y="3" width="7.5" height="7.5" rx="1.6"/><rect x="13.5" y="3" width="7.5" height="7.5" rx="1.6"/><rect x="3" y="13.5" width="7.5" height="7.5" rx="1.6"/><rect x="13.5" y="13.5" width="7.5" height="7.5" rx="1.6"/></svg>
+      <span id="projName">Fluxos</span>
+    </button>
+    <div class="spacer"></div>
+    <select id="examples" class="btn" title="Exemplos prontos">
+      <option value="">Exemplos…</option>
+      <option value="produto">Roadmap de produto</option>
+      <option value="onboarding">Fluxo de onboarding</option>
+      <option value="livro">Estrutura de livro</option>
+      <option value="incidente">Runbook de incidente</option>
+    </select>
+    <button id="theme" class="btn" title="Estilo da página" aria-haspopup="true" aria-expanded="false">◐ <span id="themeName">Grafite</span></button>
+  </div>
+</header>
+
+<main class="workspace">
+  <section class="pane editor-pane" id="editorPane">
+    <div class="pane-head">
+      <span class="title">Texto</span>
+      <span class="hint">Tab indenta · Enter mantém o nível · Alt+↑↓ move o nó</span>
+    </div>
+    <div class="crumbs">
+      <nav id="crumbs" aria-label="Caminho do nó no cursor"></nav>
+      <button id="foldAll" class="mini" title="Dobrar ou desdobrar todos os nós">Dobrar tudo</button>
+    </div>
+    <div class="editor">
+      <div class="gutter" id="gutter" aria-hidden="true"></div>
+      <div class="code">
+        <div class="active-line" id="activeLine" aria-hidden="true"></div>
+        <pre class="highlight" id="highlight" aria-hidden="true"></pre>
+        <textarea id="input" spellcheck="false" wrap="off" autocomplete="off"
+          aria-label="Estrutura do grafo em texto indentado"></textarea>
+      </div>
+    </div>
+    <div class="legend">
+      <span><b>#id</b> nomeia</span>
+      <span><b>@id</b> liga</span>
+      <span><b>?</b> decisão</span>
+      <span><b>&gt;</b> ação</span>
+      <span><b>( )</b>/<b>(x)</b> tarefa</span>
+      <span><b>!</b> destaque</span>
+      <span><b>~cor</b> / <b>~forma</b></span>
+      <span><b>::</b> nota</span>
+      <span><b>//</b> comentário</span>
+    </div>
+  </section>
+
+  <div class="splitter" id="splitter" role="separator" aria-orientation="vertical" tabindex="0"></div>
+
+  <section class="pane canvas-pane">
+    <div class="pane-head">
+      <span class="title">Grafo</span>
+      <span class="hint">Duplo clique edita · arraste troca o pai · clique na aresta estiliza · botão direito abre detalhes</span>
+      <span class="stats" id="stats"></span>
+    </div>
+    <div class="stage" id="stage">
+      <svg id="svg" xmlns="http://www.w3.org/2000/svg"></svg>
+      <div class="empty" id="empty">
+        <p>Comece a digitar à esquerda.</p>
+        <p class="sub">Cada nível de indentação vira um nó filho.</p>
+      </div>
+      <div class="stage-export stage-ui">
+        <button id="export" class="stage-btn" title="Baixar o desenho"
+          aria-haspopup="true" aria-expanded="false">
+          <span class="glyph" aria-hidden="true">⤓</span>Exportar
+        </button>
+      </div>
+      <div class="stage-controls stage-ui">
+        <div class="stage-seg" role="group" aria-label="Zoom">
+          <button id="zoomOut" class="stage-btn ico" title="Diminuir (−)">−</button>
+          <button id="zoomFit" class="stage-btn" title="Ajustar à tela (F)">Ajustar</button>
+          <button id="zoomIn" class="stage-btn ico" title="Aumentar (+)">+</button>
+        </div>
+        <button id="undo" class="stage-btn" title="Desfazer a última alteração feita no grafo (Ctrl+Z)" disabled>
+          <span class="glyph" aria-hidden="true">↺</span>Desfazer</button>
+        <button id="toggleAll" class="stage-btn" title="Expandir / colapsar tudo">
+          <span class="glyph" aria-hidden="true">⊟</span><span id="toggleAllName">Colapsar</span></button>
+      </div>
+      <div class="stage-tools stage-ui">
+        <button id="arrange" class="stage-btn" title="Arranjo dos nós e das arestas"
+          aria-haspopup="true" aria-expanded="false">
+          <span class="glyph" id="arrangeGlyph" aria-hidden="true">↓</span><span id="arrangeName">Árvore</span>
+        </button>
+        <button id="graphStyle" class="stage-btn" title="Estilo do grafo"
+          aria-haspopup="true" aria-expanded="false">
+          <span class="dot" aria-hidden="true"></span><span id="graphStyleName">Grafite</span>
+        </button>
+      </div>
+    </div>
+  </section>
+
+  <aside class="notes-pane" id="notes" hidden aria-label="Texto do nó">
+    <div class="notes-head">
+      <div class="notes-who">
+        <b id="notesName"></b>
+        <span id="notesId"></span>
+      </div>
+      <div class="seg notes-modes" role="group" aria-label="Modo">
+        <button id="notesWrite" title="Escrever em Markdown">Escrever</button>
+        <button id="notesRead" title="Ver formatado">Ler</button>
+      </div>
+      <button id="notesClose" class="mini" title="Fechar (Esc)">✕</button>
+    </div>
+    <div class="notes-body">
+      <textarea id="notesText" spellcheck="false"
+        placeholder="# Título&#10;&#10;Escreva em **Markdown**: listas, `código`, > citações, [links](https://exemplo.com) e tabelas."></textarea>
+      <article id="notesView" class="md" tabindex="0"></article>
+    </div>
+    <div class="notes-foot">
+      <span id="notesStat"></span>
+      <button id="notesDel" class="mini danger" title="Apagar o texto deste nó">Remover texto</button>
+    </div>
+  </aside>
+</main>
+
+<section id="hub" class="hub" hidden>
+  <div class="hub-inner">
+    <header class="hub-head">
+      <div class="hub-title">
+        <div class="brand">
+          <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true">
+            <path d="M12 3v4M6 21v-4m12 4v-4M6 17h12M12 7 6 17M12 7l6 10" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+            <circle cx="12" cy="4" r="2.4" fill="currentColor"/><circle cx="6" cy="19" r="2.4" fill="currentColor"/><circle cx="18" cy="19" r="2.4" fill="currentColor"/>
+          </svg>
+          <span>Fluxo</span>
+        </div>
+        <h1>Seus fluxos</h1>
+        <p id="hubCount"></p>
+      </div>
+      <div class="hub-acts">
+        <label class="hub-search">
+          <svg viewBox="0 0 24 24" width="14" height="14" aria-hidden="true"><circle cx="11" cy="11" r="6.5" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M16 16l4.5 4.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+          <input id="hubSearch" type="search" placeholder="Buscar nome ou conteúdo" aria-label="Buscar fluxos">
+          <kbd>/</kbd>
+        </label>
+        <select id="hubSort" class="btn" aria-label="Ordenar">
+          <option value="recentes">Recentes</option>
+          <option value="nome">Nome</option>
+          <option value="tamanho">Tamanho</option>
+          <option value="manual">Minha ordem</option>
+        </select>
+        <button id="hubTheme" class="btn" title="Estilo da página" aria-haspopup="true" aria-expanded="false">◐ <span id="hubThemeName">Grafite</span></button>
+        <button id="hubNew" class="btn primary" title="Criar um fluxo (N)">＋ Novo fluxo</button>
+        <button id="hubBack" class="btn" hidden>Voltar ao fluxo</button>
+      </div>
+    </header>
+
+    <div id="hubTemplates" class="hub-templates" hidden></div>
+    <div id="hubGrid" class="hub-grid"></div>
+    <p id="hubEmpty" class="hub-empty" hidden></p>
+    <p class="hub-foot">Clique num cartão para abrir · <b>✎</b> renomeia · <b>⧉</b> duplica · <b>⠿</b> arrasta para reordenar</p>
+  </div>
+  <div id="hubToast" class="toast" hidden></div>
+</section>
+
+<script src="projects.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

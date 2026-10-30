@@ -1,0 +1,176 @@
+/* Fluxo — o hub: a tela de entrada com todos os fluxos.
+
+   Ela cobre a página inteira (a bancada continua montada por baixo, e é isso
+   que permite a transição de abrir: o cartão cresce até virar a bancada).
+   Nada de cor própria aqui — tudo sai dos tokens do estilo escolhido. */
+
+.hub {
+  position: fixed; inset: 0; z-index: 60;
+  background: var(--bg);
+  overflow: auto;
+  overscroll-behavior: contain;
+}
+.hub[hidden] { display: none; }
+.hub-inner { max-width: 1180px; margin: 0 auto; padding: 34px 26px 90px; }
+
+/* ---------- cabeçalho ---------- */
+.hub-head {
+  display: flex; align-items: flex-end; gap: 22px; flex-wrap: wrap;
+  margin-bottom: 22px;
+}
+.hub-title .brand { font-size: 15px; margin-bottom: 12px; }
+.hub-title h1 { font-size: 30px; line-height: 1.1; margin: 0; letter-spacing: -.03em; }
+.hub-title p { margin: 6px 0 0; font-size: 12.5px; color: var(--ink-faint); font-variant-numeric: tabular-nums; }
+.hub-acts { display: flex; align-items: center; gap: 8px; margin-left: auto; flex-wrap: wrap; }
+
+.hub-search {
+  display: flex; align-items: center; gap: 7px;
+  background: var(--panel); border: 1px solid var(--line); border-radius: 9px;
+  padding: 0 9px; height: 32px; color: var(--ink-faint);
+  transition: border-color .15s, box-shadow .15s;
+}
+.hub-search:focus-within { border-color: var(--accent); box-shadow: 0 0 0 3px var(--accent-soft); }
+.hub-search input {
+  border: 0; background: transparent; outline: none; width: 190px;
+  font: 400 13px var(--sans); color: var(--ink);
+}
+.hub-search input::-webkit-search-cancel-button { display: none; }
+.hub-search kbd {
+  font: 500 10px var(--mono); color: var(--ink-faint);
+  border: 1px solid var(--line); border-radius: 4px; padding: 1px 4px;
+}
+.hub-search:focus-within kbd { opacity: 0; }
+
+.btn.primary { background: var(--accent); border-color: var(--accent); color: #fff; }
+.btn.primary:hover { color: #fff; filter: brightness(1.07); }
+.btn.primary.on { filter: brightness(.94); }
+
+.btn.proj { display: flex; align-items: center; gap: 7px; max-width: 230px; }
+.btn.proj svg { fill: currentColor; opacity: .55; flex: 0 0 auto; }
+.btn.proj span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.btn.proj:hover svg { opacity: .9; }
+
+/* ---------- modelos ---------- */
+.hub-templates {
+  display: flex; gap: 10px; overflow-x: auto; padding: 4px 2px 14px;
+  scrollbar-width: thin;
+}
+.hub-templates[hidden] { display: none; }
+.tpl {
+  flex: 0 0 auto; width: 166px; text-align: left; cursor: pointer;
+  background: var(--panel); border: 1px solid var(--line); border-radius: 12px;
+  padding: 8px; display: flex; flex-direction: column; gap: 2px;
+  transition: border-color .15s, transform .15s, box-shadow .15s;
+  animation: tpl-in .3s both;
+  animation-delay: calc(var(--i) * 40ms);
+}
+.tpl:hover { border-color: var(--accent); transform: translateY(-2px); box-shadow: var(--shadow); }
+.tpl b { font: 600 12.5px var(--sans); color: var(--ink); }
+.tpl em { font: 400 11px var(--sans); font-style: normal; color: var(--ink-faint); }
+.tpl-mini {
+  display: block; height: 74px; margin-bottom: 6px; border-radius: 8px;
+  background: var(--stage-bg); border: 1px solid var(--line); overflow: hidden;
+}
+@keyframes tpl-in { from { opacity: 0; transform: translateY(-6px); } }
+
+/* ---------- grade ---------- */
+.hub-grid {
+  display: grid; gap: 16px;
+  grid-template-columns: repeat(auto-fill, minmax(238px, 1fr));
+}
+.card {
+  position: relative; cursor: pointer;
+  background: var(--panel); border: 1px solid var(--line); border-radius: 14px;
+  padding: 10px; display: flex; flex-direction: column; gap: 9px;
+  transition: transform .18s cubic-bezier(.2,.9,.25,1), box-shadow .18s, border-color .18s;
+  outline: none;
+}
+.card:hover, .card:focus-visible { transform: translateY(-3px); box-shadow: var(--shadow); border-color: var(--line-strong); }
+.card:focus-visible { border-color: var(--accent); box-shadow: 0 0 0 3px var(--accent-soft); }
+.card.open { border-color: var(--accent); }
+.card.dragging {
+  z-index: 3; cursor: grabbing;
+  pointer-events: none;   /* para o cartão de baixo ser encontrado pelo ponteiro */
+  box-shadow: 0 18px 40px rgba(0,0,0,.22);
+  transform: scale(1.03) rotate(-.6deg);
+  transition: none;
+}
+
+.card-thumb {
+  height: 124px; border-radius: 10px; overflow: hidden;
+  background: var(--stage-bg); border: 1px solid var(--line);
+  display: flex; align-items: center; justify-content: center;
+  transition: transform .25s cubic-bezier(.2,.9,.25,1);
+}
+.card:hover .card-thumb { transform: scale(1.015); }
+.card-thumb svg { display: block; }
+.thumb-empty { font: 400 12px var(--sans); color: var(--ink-faint); }
+
+.card-body { min-width: 0; }
+.card-name {
+  margin: 0; font: 600 13.5px var(--sans); color: var(--ink);
+  white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+}
+.card-meta { margin: 3px 0 0; font: 400 11.5px var(--sans); color: var(--ink-faint); display: flex; gap: 5px; }
+.card-meta i { font-style: normal; opacity: .5; }
+.card-meta b { color: var(--accent); font-weight: 600; }
+
+.name-edit {
+  width: 100%; font: 600 13.5px var(--sans); color: var(--ink);
+  background: var(--panel-2); border: 1px solid var(--accent); border-radius: 6px;
+  padding: 1px 5px; outline: none;
+}
+
+.card-acts {
+  position: absolute; top: 16px; right: 16px;
+  display: flex; gap: 4px;
+  opacity: 0; transform: translateY(-4px);
+  transition: opacity .15s, transform .15s;
+}
+.card:hover .card-acts, .card:focus-within .card-acts { opacity: 1; transform: none; }
+.card-acts button {
+  width: 24px; height: 24px; padding: 0; cursor: pointer;
+  font: 500 12px var(--sans); color: var(--ink-soft);
+  background: var(--panel); border: 1px solid var(--line); border-radius: 7px;
+  transition: color .12s, border-color .12s, background .12s, transform .12s;
+}
+.card-acts button:hover { color: var(--ink); border-color: var(--line-strong); transform: translateY(-1px); }
+.card-acts button[data-act="del"]:hover { color: #ef4444; border-color: #ef4444; }
+
+.card-grip {
+  position: absolute; left: 14px; top: 16px;
+  font-size: 12px; line-height: 1; color: var(--ink-faint);
+  padding: 4px 3px; border-radius: 6px; background: var(--panel);
+  cursor: grab; opacity: 0; transition: opacity .15s;
+  touch-action: none;
+}
+.card:hover .card-grip, .card:focus-within .card-grip { opacity: .8; }
+.card-grip:active { cursor: grabbing; }
+
+.hub-empty { margin: 40px 0; text-align: center; color: var(--ink-faint); font-size: 13px; }
+.hub-foot { margin: 26px 0 0; text-align: center; color: var(--ink-faint); font-size: 11.5px; }
+.hub-foot b { font-family: var(--mono); font-weight: 500; color: var(--ink-soft); }
+
+/* entrada em cascata: os cartões sobem um atrás do outro */
+.hub-grid.stagger .card { animation: card-in .42s cubic-bezier(.2,.9,.25,1) both; animation-delay: calc(var(--i) * 32ms); }
+@keyframes card-in { from { opacity: 0; transform: translateY(14px) scale(.97); } }
+
+/* ---------- aviso ---------- */
+.toast {
+  position: fixed; left: 50%; bottom: 24px; transform: translateX(-50%);
+  display: flex; align-items: center; gap: 12px; z-index: 70;
+  background: var(--panel); border: 1px solid var(--line-strong); border-radius: 11px;
+  box-shadow: var(--shadow); padding: 9px 12px;
+  font: 400 12.5px var(--sans); color: var(--ink);
+}
+.toast[hidden] { display: none; }
+.toast button {
+  font: 600 12.5px var(--sans); color: var(--accent); cursor: pointer;
+  background: transparent; border: 0; padding: 0;
+}
+.toast button:hover { text-decoration: underline; }
+
+@media (prefers-reduced-motion: reduce) {
+  .hub-grid.stagger .card, .tpl { animation: none; }
+  .card, .card-thumb, .card-acts { transition: none; }
+}

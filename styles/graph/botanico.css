@@ -1,0 +1,25 @@
+/* Botânico — matizes vegetais e cantos generosos: um mapa mental que não
+   parece uma planilha. */
+[data-graph="botanico"] {
+  --stage-bg: #f4f7ee;
+  --stage-ink: #8c9884;
+  --grid: rgba(30,42,28,.05);
+  --grid-size: 24px;
+
+  --hues: 96 148 36 12 176 66 274 206;
+  --node-chroma: .82;
+  --node-gray: .14;
+  --node-fill:   58% 94%;
+  --node-stroke: 44% 50%;
+  --node-text:   42% 23%;
+  --node-soft:   22% 43%;
+  --node-edge:   34% 62%;
+  --node-radius: 16;
+  --node-stroke-width: 1.5;
+  --node-accent-width: 2.4;
+  --edge-width: 2;
+  --graph-accent: #4f7a3c;
+  --export-bg: #f4f7ee;
+
+  --gsw1: #f4f7ee; --gsw2: #4f7a3c; --gsw3: #c3cfb5;
+}

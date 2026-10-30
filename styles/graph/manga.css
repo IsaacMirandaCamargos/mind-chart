@@ -1,0 +1,107 @@
+/* Mangá — o desenho abre mão da cor e passa a contar com o que a página
+   impressa sempre teve: densidade de ponto, peso de traço e recurso de
+   quadrinho. A hierarquia, que nos outros estilos vem do matiz do ramo, aqui
+   vem da retícula: raiz reticulada cheia, folha quase em branco. */
+[data-graph="manga"] {
+  --stage-bg: #f6f4ee;
+  --stage-ink: #6f6a60;
+  --grid: rgba(23,22,26,.032);
+  --grid-size: 34px;
+
+  /* sem matiz nenhum: a saturação vai a zero e sobram os valores */
+  --hues: 0;
+  --node-chroma: 0;
+  --node-gray: 0;
+  --node-fill:   0% 100%;
+  --node-stroke: 0% 9%;
+  --node-text:   0% 9%;
+  --node-soft:   0% 42%;
+  --node-edge:   0% 12%;
+
+  --node-radius: 7;
+  --node-stroke-width: 2.1;
+  --node-accent-width: 3.2;
+  --edge-width: 2.2;
+
+  /* Bangers na raiz e letra de mão nos filhos: o título grita, o corpo
+     continua legível — a divisão de trabalho de qualquer página de gibi */
+  --graph-font: "Patrick Hand", "Comic Sans MS", ui-rounded, system-ui, sans-serif;
+  --graph-font-root: Bangers, "Patrick Hand", Impact, system-ui, sans-serif;
+  --graph-size: 15;
+  --graph-size-root: 17;
+  --graph-weight: 400;
+  --graph-weight-root: 400;
+  --graph-accent: #c2261d;      /* o único vermelho: só as ligações @ o usam */
+  --export-bg: #f6f4ee;
+
+  /* --- os ganchos de traço à mão --- */
+  --stroke-rough: .9;           /* tremor do contorno, em px */
+  --stroke-rough-step: 13;      /* de quantos em quantos px ele é amostrado */
+  --node-shape-set: manga;      /* ? deixa de ser losango e vira balão de impacto */
+  --edge-taper: 1.6;            /* aresta virada pincel: cheia na saída, fina na chegada */
+  --node-tone: 1.05;            /* retícula ligada — agora ela mora atrás do nó */
+  --node-tone-offset: 0;        /* 0 = auréola pareja dos quatro lados; >0 vira sombra */
+  --node-tone-band: 11;         /* largura da faixa reticulada em volta do nó */
+  --tone-ink: #17161a;
+  --tone-paper: #ffffff;
+  --node-accent-invert: 1;      /* ! vira caixa cheia de tinta, letra no papel */
+  --text-halo: 3;               /* vazio atrás da letra, para o que cai fora da caixa */
+  --node-speed-lines: 1;        /* e ganha linhas de impacto em volta */
+
+  --gsw1: #ffffff; --gsw2: #17161a; --gsw3: #b8b3a7;
+}
+
+/* papel de impressão barata: fibra grossa, uma sombra de registro fora de
+   esquadro e o escurecido de borda que todo scan de revista tem */
+:root[data-graph="manga"] .stage {
+  background-image:
+    radial-gradient(rgba(23,22,26,.035) 1px, transparent 1px),
+    repeating-linear-gradient(41deg, rgba(23,22,26,.012) 0 1px, transparent 1px 6px),
+    radial-gradient(135% 105% at 50% 45%, transparent 62%, rgba(23,22,26,.075) 100%);
+  background-size: var(--grid-size) var(--grid-size), auto, auto;
+}
+
+/* a retícula é decoração: quem recebe o clique é a caixa */
+[data-graph="manga"] .node .tone,
+[data-graph="manga"] .node .toneback { pointer-events: none; }
+
+/* hover sem brilho — num desenho de duas cores, clarear não diz nada.
+   O que responde é o peso do traço, como numa linha repassada a nanquim. */
+[data-graph="manga"] .node .box { transition: stroke-width .14s ease; }
+[data-graph="manga"] .node:hover .box { filter: none; stroke-width: 3.4; }
+[data-graph="manga"] .node.dragging .box { filter: none; stroke-width: 3.8; }
+
+/* seleção: o contorno duplo do quadro em destaque */
+[data-graph="manga"] .node.sel .ring { opacity: .95; stroke-width: 5.5; }
+[data-graph="manga"] .node.sel .box { stroke-width: 3.4; }
+
+/* linhas de impacto: sempre presentes no ! , mas discretas até o nó ser
+   escolhido — se gritassem o tempo todo, deixariam de significar ênfase */
+[data-graph="manga"] .node .speed { opacity: .62; transition: opacity .18s ease; pointer-events: none; }
+[data-graph="manga"] .node:hover .speed { opacity: .78; }
+[data-graph="manga"] .node.sel .speed { opacity: 1; }
+
+/* pouso do nó arrastado: a batida de impacto do quadrinho, uma vez só */
+[data-graph="manga"] .node.landed .ring { animation: manga-impact .5s cubic-bezier(.2,.7,.3,1); }
+@keyframes manga-impact {
+  from { opacity: 1; stroke-width: 2; }
+  to   { opacity: 0; stroke-width: 18; }
+}
+
+/* a tinta corre da raiz para as folhas quando a estrutura muda — nunca
+   enquanto se digita, e nunca em laço: acontece e acaba */
+:root[data-graph="manga"] #svg.drawing .edge {
+  animation: manga-ink .42s ease-out backwards;
+}
+:root[data-graph="manga"] #svg.drawing .edge.draw {
+  stroke-dasharray: 1;
+  animation: manga-ink .42s ease-out backwards, manga-draw .5s ease-out backwards;
+}
+@keyframes manga-ink  { from { opacity: 0; } to { opacity: 1; } }
+@keyframes manga-draw { from { stroke-dashoffset: 1; } to { stroke-dashoffset: 0; } }
+
+@media (prefers-reduced-motion: reduce) {
+  :root[data-graph="manga"] #svg.drawing .edge,
+  :root[data-graph="manga"] #svg.drawing .edge.draw { animation: none; stroke-dasharray: none; }
+  [data-graph="manga"] .node.landed .ring { animation: none; }
+}

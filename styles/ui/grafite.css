@@ -1,0 +1,19 @@
+/* Grafite — escuro e neutro. A página some e o grafo fica em primeiro plano. */
+[data-ui="grafite"] {
+  --bg: #0e1017;
+  --panel: #151823;
+  --panel-2: #12141d;
+  --ink: #e8ebf5;
+  --ink-soft: #9aa3bb;
+  --ink-faint: #626b85;
+  --line: #242938;
+  --line-strong: #333a4e;
+  --accent: #7d92ff;
+  --accent-soft: #1c2340;
+  --shadow: 0 1px 2px rgba(0,0,0,.3), 0 12px 32px rgba(0,0,0,.35);
+  --radius: 12px;
+  --syn-id: #4ade80;
+  --syn-ref: #fbbf24;
+  --syn-mod: #38bdf8;
+  --usw1: #151823; --usw2: #7d92ff; --usw3: #333a4e;
+}

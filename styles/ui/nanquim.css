@@ -1,0 +1,19 @@
+/* Nanquim — papel de algodão e um único vermelho, o do carimbo. */
+[data-ui="nanquim"] {
+  --bg: #e9e2d4;
+  --panel: #f7f2e8;
+  --panel-2: #f2ece0;
+  --ink: #221d17;
+  --ink-soft: #5d554a;
+  --ink-faint: #8d8478;
+  --line: #ddd3c1;
+  --line-strong: #c2b6a0;
+  --accent: #9b3d2b;
+  --accent-soft: #f0e2da;
+  --shadow: 0 1px 2px rgba(60,45,25,.08), 0 10px 28px rgba(60,45,25,.10);
+  --radius: 8px;
+  --syn-id: #4a6b3a;
+  --syn-ref: #9b6a1f;
+  --syn-mod: #3f6470;
+  --usw1: #f7f2e8; --usw2: #9b3d2b; --usw3: #c2b6a0;
+}
