@@ -2455,7 +2455,7 @@ function paint() {
       .replace(/(::.*)$/, '<span class="nt">$1</span>')
       .replace(/#([\w-]+)/g, '<span class="id">#$1</span>')
       .replace(/@([\w-]+)/g, '<span class="rf">@$1</span>')
-      .replace(/~([\wáâãéêíóôõúç-]+)/gi, '<span class="md">~$1</span>')
+      .replace(/~([\wáâãéêíóôõúç-]+)/gi, '<span class="mo">~$1</span>')
       .replace(/^([-*+•]\s|\?\s*|&gt;\s*|!\s*|\(\s*\)\s*|\((x|X)\)\s*)/, '<span class="mk">$1</span>');
     return guides(lead) + body || ' ';
   }).join('\n');

@@ -186,9 +186,9 @@ button.fold.on::before { transform: rotate(-45deg); margin-left: 1px; border-col
 .highlight .mk { color: var(--accent); font-weight: 500; }
 .highlight .id { color: var(--syn-id); }
 .highlight .rf { color: var(--syn-ref); }
-.highlight .md { color: var(--syn-mod); }
+.highlight .mo { color: var(--syn-mod); }
 .highlight .nt { color: var(--ink-faint); }
-.highlight .ind { color: transparent; border-left: 1px solid var(--line); }
+.highlight .ind { color: transparent; box-shadow: inset 1px 0 0 var(--line); }
 /* a tampa de um trecho dobrado: se parece com um botão porque é clicável
    (o clique é tratado na caixa de texto — este realce não recebe o mouse) */
 .highlight .fx {
