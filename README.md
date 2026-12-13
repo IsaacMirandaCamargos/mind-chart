@@ -214,7 +214,7 @@ muda:
 - **Grafo** — no cantinho do próprio palco, embaixo à direita: fundo, nós,
   arestas, tipografia, fundo do SVG e do PNG.
 
-Os mesmos oito nomes existem nos dois eixos:
+Os mesmos nove nomes existem nos dois eixos:
 
 | Estilo | Como página | Como grafo |
 |---|---|---|
@@ -226,6 +226,7 @@ Os mesmos oito nomes existem nos dois eixos:
 | **Botânico** | claro e terroso | matiz vegetal, cantos largos |
 | **Mangá** | papel de revista, tinta e um vermelho | preto e branco: nanquim, retícula e balão de impacto |
 | **Sumi-ê** | washi, tinta e o vermelho do carimbo | mancha, pincel seco, enso e carimbo |
+| **Pergaminho** | folhas envelhecidas e tinta sépia | mapa de RPG: papel rasgado, pena e lacre de cera |
 
 Para criar um estilo novo, veja [docs/estilos.md](docs/estilos.md).
 

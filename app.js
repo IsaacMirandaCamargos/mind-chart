@@ -585,6 +585,7 @@ const UI_THEMES = [
   { id: 'botanico',  name: 'Botânico',  desc: 'claro e terroso' },
   { id: 'manga',     name: 'Mangá',     desc: 'preto e branco, alto contraste' },
   { id: 'sumie',     name: 'Sumi-ê',    desc: 'washi, tinta e carimbo' },
+  { id: 'pergaminho', name: 'Pergaminho', desc: 'papel medieval desgastado' },
 ];
 const GRAPH_THEMES = [
   { id: 'grafite',   name: 'Grafite',   desc: 'nós escuros, traço claro' },
@@ -595,6 +596,7 @@ const GRAPH_THEMES = [
   { id: 'botanico',  name: 'Botânico',  desc: 'matiz vegetal, canto largo' },
   { id: 'manga',     name: 'Mangá',     desc: 'nanquim, retícula e balão de impacto' },
   { id: 'sumie',     name: 'Sumi-ê',    desc: 'pincelada, quase sem cor' },
+  { id: 'pergaminho', name: 'Pergaminho', desc: 'mapa de RPG, lacre de cera' },
 ];
 
 let TH = null;   // tokens do tema em vigor
@@ -808,6 +810,20 @@ function inkOutline(n) {
   // na tinta não há caixa: toda forma é mancha, inclusive a decisão — o que
   // marca a decisão é o enso desenhado em volta, não um contorno diferente
   if (TH.shapes === 'sumie') return inkPath(blobPoints(w, h, seed), true, seed, TH.rough * .5);
+
+  // no pergaminho a raiz é uma faixa de pontas fendidas e os retângulos são
+  // retalhos rasgados à mão
+  if (TH.shapes === 'rpg' && n.form === 'retangulo') {
+    if (n.depth === 0) {
+      walkLine(pts, -16, 0, w + 16, 0, step); walkLine(pts, w + 16, 0, w + 7, h / 2, step);
+      walkLine(pts, w + 7, h / 2, w + 16, h, step); walkLine(pts, w + 16, h, -16, h, step);
+      walkLine(pts, -16, h, -7, h / 2, step); walkLine(pts, -7, h / 2, -16, 0, step);
+      return inkPath(pts, true, seed);
+    }
+    walkLine(pts, 0, 0, w, 0, step); walkLine(pts, w, 0, w, h, step);
+    walkLine(pts, w, h, 0, h, step); walkLine(pts, 0, h, 0, 0, step);
+    return inkPath(pts, true, seed, TH.rough * 1.9);
+  }
 
   if (n.form === 'losango') {
     if (manga) return inkPath(burstPoints(w, h, seed), true, seed, TH.rough * .5);
@@ -1318,6 +1334,9 @@ function drawNode(rec, n) {
   const inv = TH.invert > 0 && n.accent;
   if (inv) { const paper = c.fill; c.fill = c.stroke; c.stroke = paper; c.text = paper; c.soft = paper; }
 
+  // no pergaminho todo retalho é do mesmo papel: a cor do ramo fica só na tinta
+  if (TH.shapes === 'rpg') c.fill = '#eddcb0';
+
   const d = inkOutline(n) || shapePath(n.form, n.w, n.h);
 
   const shape = (attrs, parent = g) => d
@@ -1500,6 +1519,7 @@ function drawEnso(g, n, col) {
 // vermelho do desenho inteiro, e por isso o olho vai nele.
 function drawSeal(g, n) {
   const s = seedOf(n.key || n.label), sz = 15;
+  if (TH.shapes === 'rpg') return drawWaxSeal(g, n, s);
   const gs = el('g', {
     class: 'seal',
     transform: `translate(${(n.w - sz - 3).toFixed(1)},${(n.h - sz * .58).toFixed(1)}) rotate(${(wobble(s) * 5).toFixed(1)},${sz / 2},${sz / 2})`,
@@ -1509,6 +1529,18 @@ function drawSeal(g, n) {
     d: 'M3.6,4.4 h7.8 M3.6,7.6 h7.8 M7.5,3.6 v7.8 M3.6,10.8 h7.8',
     stroke: TH.exportBg, 'stroke-width': 1.25, fill: 'none', 'stroke-linecap': 'round',
   }, gs);
+}
+
+// lacre: a cera escorre irregular em volta do sinete, que leva uma estrela
+function drawWaxSeal(g, n, s) {
+  const gs = el('g', { class: 'seal', transform: `translate(${n.w - 3},${n.h - 2}) rotate(${(wobble(s) * 20).toFixed(1)})` }, g);
+  const blob = Array.from({ length: 14 }, (_, i) => {
+    const a = i / 14 * Math.PI * 2, r = 10 + wobble(s + i * 3.7) * 1.8;
+    return [Math.cos(a) * r, Math.sin(a) * r];
+  });
+  el('path', { d: smoothPath(blob, true), fill: TH.accent }, gs);
+  el('circle', { r: 6.4, fill: 'none', stroke: '#c8604a', 'stroke-width': 1 }, gs);
+  el('path', { d: 'M0,-4.6 L1.3,-1.4 L4.6,-1.4 L2,.8 L3,4.2 L0,2.2 L-3,4.2 L-2,.8 L-4.6,-1.4 L-1.3,-1.4 Z', fill: '#e2a084' }, gs);
 }
 
 function countDescendants(n) {

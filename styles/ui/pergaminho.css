@@ -1,0 +1,31 @@
+/* Pergaminho — a mesa do mestre: folhas envelhecidas e tinta sépia. */
+[data-ui="pergaminho"] {
+  --bg: #c9ac76;
+  --panel: #e7d5a9;
+  --panel-2: #ddc794;
+  --ink: #2f1e0e;
+  --ink-soft: #5a4225;
+  --ink-faint: #80673f;
+  --line: #c4a870;
+  --line-strong: #9c7c48;
+  --accent: #8e1f16;
+  --accent-soft: #e3bf97;
+  --shadow: 0 1px 2px rgba(60,35,10,.20), 0 12px 30px rgba(60,35,10,.26);
+  --radius: 4px;
+  --syn-id: #3f5a2a;
+  --syn-ref: #8e1f16;
+  --syn-mod: #2d4d6b;
+  --usw1: #e7d5a9; --usw2: #2f1e0e; --usw3: #8e1f16;
+}
+
+:root[data-ui="pergaminho"] .editor-pane,
+:root[data-ui="pergaminho"] .topbar {
+  background-image:
+    radial-gradient(70% 50% at 8% 4%,  rgba(120,75,28,.14), transparent 70%),
+    radial-gradient(60% 45% at 96% 96%, rgba(120,75,28,.18), transparent 72%);
+}
+:root[data-ui="pergaminho"] .brand span,
+:root[data-ui="pergaminho"] .hub h1,
+:root[data-ui="pergaminho"] .pane-head .title {
+  font-family: "MedievalSharp", "IM Fell English", Georgia, serif;
+}
